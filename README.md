@@ -1,19 +1,30 @@
 # Projet GNS
 
 Groupe 10
-Antoine, Tim et Clément
-
+Antoine, Tim, Clément et Haoqi
+______________________________________________________________
 GNS : 
 - inventaire : info avec toute l'infra du réseau
 - intention de configuration de réseau
+______________________________________________________________
 
-langage que l'on veut 
+Script écrit en python qui génère la configuration associée à un fichier Json :
+Entrée : le fichier Json 
+Sortie : un dossier qui contient toutes les configs des routeurs
 
-faire valider ses config avant la soutenance ( 27 janvier )
+Script qui déplace automatiquement les configs et les réinitialise
+Entrée : dossier config
+Sortie : rien 
+
+Fichier texte avec l'inventaire des routeurs et l'infra du réseau
+
+Dossier GNS avec les configs par défaut
+______________________________________________________________
+Faire valider ses config avant la soutenance (27 janvier)
 soutenance de 20min :
 - mise en route du réseaux
 - Q&R structure réseau 
-
+______________________________________________________________
 Configuration automatique:
 1 AS en RIP
 1 AS en OSPF
