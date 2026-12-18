@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie du réseau</title>
+<style>
+:root{--fg:#1f2328;--bg:#fff;--muted:#59636e;--line:#9ca3af;--ebgp:#d9534f;--bord:#e5e7eb}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e6e6;--bg:#16181d;--muted:#a0a7b0;--line:#6b7280;--ebgp:#ff7b72;--bord:#2d3139}}
+body{font-family:system-ui,sans-serif;color:var(--fg);background:var(--bg);margin:0 auto;padding:1.5rem;max-width:1100px}
+h1{font-size:1.25rem;margin:0 0 .75rem}
+label{font-size:.9rem;cursor:pointer}
+svg{width:100%;height:auto;margin:.5rem 0 1.25rem}
+.lien{stroke:var(--line);stroke-width:2}
+.ebgp{stroke:var(--ebgp);stroke-width:2.5;stroke-dasharray:7 5}
+.lbl{font-size:11px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ebgp-txt{fill:var(--ebgp);font-weight:600}
+.nom{fill:#fff;font-size:14px;font-weight:600;text-anchor:middle}
+.titre-as{font-size:15px;font-weight:600}
+.lbl-ip{display:none;font-size:10px}
+.show-ip .lbl-ip{display:inline}
+.show-ip .lbl-if{display:none}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--bord);padding:.35rem .5rem;text-align:left}
+th{color:var(--muted);font-weight:600}
+</style></head><body>
+<h1>Topologie du réseau</h1>
+<label><input type="checkbox" id="adr"> Afficher les adresses IPv6 (sinon : noms d'interfaces)</label>
+<svg id="reseau" viewBox="0 0 1040 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topologie du réseau">
+<circle cx="260.0" cy="240.0" r="210" fill="#378ADD" fill-opacity="0.07" stroke="#378ADD" stroke-opacity="0.5" stroke-dasharray="4 4"/>
+<text class="titre-as" x="260.0" y="20.0" text-anchor="middle" fill="#378ADD">AS X (n° 111) · RIP</text>
+<circle cx="780.0" cy="240.0" r="210" fill="#1D9E75" fill-opacity="0.07" stroke="#1D9E75" stroke-opacity="0.5" stroke-dasharray="4 4"/>
+<text class="titre-as" x="780.0" y="20.0" text-anchor="middle" fill="#1D9E75">AS Y (n° 222) · OSPF</text>
+<line class="lien" x1="195" y1="375" x2="195" y2="105"><title>X1 GigabitEthernet1/0 2001:100:1::1/64  &lt;-&gt;  X2 GigabitEthernet1/0 2001:100:1::2/64</title></line>
+<text class="lbl lbl-if" x="206" y="313" text-anchor="middle">Gi1/0</text><text class="lbl lbl-ip" x="206" y="313" text-anchor="middle">2001:100:1::1</text>
+<text class="lbl lbl-if" x="206" y="167" text-anchor="middle">Gi1/0</text><text class="lbl lbl-ip" x="206" y="167" text-anchor="middle">2001:100:1::2</text>
+<line class="lien" x1="195" y1="375" x2="410" y2="240"><title>X1 GigabitEthernet2/0 2001:100:1:1::1/64  &lt;-&gt;  X3 GigabitEthernet2/0 2001:100:1:1::2/64</title></line>
+<text class="lbl lbl-if" x="253" y="351" text-anchor="middle">Gi2/0</text><text class="lbl lbl-ip" x="253" y="351" text-anchor="middle">2001:100:1:1::1</text>
+<text class="lbl lbl-if" x="363" y="282" text-anchor="middle">Gi2/0</text><text class="lbl lbl-ip" x="363" y="282" text-anchor="middle">2001:100:1:1::2</text>
+<line class="lien" x1="195" y1="105" x2="410" y2="240"><title>X2 GigabitEthernet2/0 2001:100:1:2::1/64  &lt;-&gt;  X3 GigabitEthernet1/0 2001:100:1:2::2/64</title></line>
+<text class="lbl lbl-if" x="241" y="147" text-anchor="middle">Gi2/0</text><text class="lbl lbl-ip" x="241" y="147" text-anchor="middle">2001:100:1:2::1</text>
+<text class="lbl lbl-if" x="352" y="216" text-anchor="middle">Gi1/0</text><text class="lbl lbl-ip" x="352" y="216" text-anchor="middle">2001:100:1:2::2</text>
+<line class="lien" x1="630" y1="240" x2="845" y2="105"><title>Y1 GigabitEthernet1/0 2001:100:2::1/64  &lt;-&gt;  Y2 GigabitEthernet1/0 2001:100:2::2/64  (coût OSPF 10)</title></line>
+<text class="lbl lbl-if" x="688" y="216" text-anchor="middle">Gi1/0</text><text class="lbl lbl-ip" x="688" y="216" text-anchor="middle">2001:100:2::1</text>
+<text class="lbl lbl-if" x="799" y="147" text-anchor="middle">Gi1/0</text><text class="lbl lbl-ip" x="799" y="147" text-anchor="middle">2001:100:2::2</text>
+<text class="lbl" x="738" y="176" text-anchor="middle">coût 10</text>
+<line class="lien" x1="630" y1="240" x2="845" y2="375"><title>Y1 GigabitEthernet2/0 2001:100:2:1::1/64  &lt;-&gt;  Y3 GigabitEthernet2/0 2001:100:2:1::2/64</title></line>
+<text class="lbl lbl-if" x="677" y="282" text-anchor="middle">Gi2/0</text><text class="lbl lbl-ip" x="677" y="282" text-anchor="middle">2001:100:2:1::1</text>
+<text class="lbl lbl-if" x="787" y="351" text-anchor="middle">Gi2/0</text><text class="lbl lbl-ip" x="787" y="351" text-anchor="middle">2001:100:2:1::2</text>
+<line class="lien" x1="845" y1="105" x2="845" y2="375"><title>Y2 GigabitEthernet2/0 2001:100:2:2::1/64  &lt;-&gt;  Y3 GigabitEthernet1/0 2001:100:2:2::2/64</title></line>
+<text class="lbl lbl-if" x="834" y="167" text-anchor="middle">Gi2/0</text><text class="lbl lbl-ip" x="834" y="167" text-anchor="middle">2001:100:2:2::1</text>
+<text class="lbl lbl-if" x="834" y="313" text-anchor="middle">Gi1/0</text><text class="lbl lbl-ip" x="834" y="313" text-anchor="middle">2001:100:2:2::2</text>
+<line class="lien ebgp" x1="410" y1="240" x2="630" y2="240"><title>X3 GigabitEthernet3/0 2001:100:1:3::1/64  &lt;-&gt;  Y1 GigabitEthernet3/0 2001:100:1:3::2/64</title></line>
+<text class="lbl lbl-if" x="472" y="251" text-anchor="middle">Gi3/0</text><text class="lbl lbl-ip" x="472" y="251" text-anchor="middle">2001:100:1:3::1</text>
+<text class="lbl lbl-if" x="568" y="251" text-anchor="middle">Gi3/0</text><text class="lbl lbl-ip" x="568" y="251" text-anchor="middle">2001:100:1:3::2</text>
+<text class="lbl ebgp-txt" x="520" y="232" text-anchor="middle">eBGP</text>
+<g><circle cx="410" cy="240" r="24" fill="#378ADD" stroke="var(--ebgp)" stroke-width="3"/><text class="nom" x="410" y="245">X3</text><text class="lbl lbl-ip" x="410" y="282" text-anchor="middle">2001:100:ff1::3</text><title>X3 · AS 111 · RIP
+Loopback0 2001:100:ff1::3/128
+router-id 3.3.3.3
+routeur de bordure (eBGP)</title></g>
+<g><circle cx="195" cy="375" r="24" fill="#378ADD" stroke="none" stroke-width="3"/><text class="nom" x="195" y="380">X1</text><text class="lbl lbl-ip" x="195" y="417" text-anchor="middle">2001:100:ff1::1</text><title>X1 · AS 111 · RIP
+Loopback0 2001:100:ff1::1/128
+router-id 1.1.1.1
+routeur interne</title></g>
+<g><circle cx="195" cy="105" r="24" fill="#378ADD" stroke="none" stroke-width="3"/><text class="nom" x="195" y="110">X2</text><text class="lbl lbl-ip" x="195" y="147" text-anchor="middle">2001:100:ff1::2</text><title>X2 · AS 111 · RIP
+Loopback0 2001:100:ff1::2/128
+router-id 2.2.2.2
+routeur interne</title></g>
+<g><circle cx="630" cy="240" r="24" fill="#1D9E75" stroke="var(--ebgp)" stroke-width="3"/><text class="nom" x="630" y="245">Y1</text><text class="lbl lbl-ip" x="630" y="282" text-anchor="middle">2001:100:ff2::1</text><title>Y1 · AS 222 · OSPF
+Loopback0 2001:100:ff2::1/128
+router-id 4.4.4.4
+routeur de bordure (eBGP)</title></g>
+<g><circle cx="845" cy="105" r="24" fill="#1D9E75" stroke="none" stroke-width="3"/><text class="nom" x="845" y="110">Y2</text><text class="lbl lbl-ip" x="845" y="147" text-anchor="middle">2001:100:ff2::2</text><title>Y2 · AS 222 · OSPF
+Loopback0 2001:100:ff2::2/128
+router-id 5.5.5.5
+routeur interne</title></g>
+<g><circle cx="845" cy="375" r="24" fill="#1D9E75" stroke="none" stroke-width="3"/><text class="nom" x="845" y="380">Y3</text><text class="lbl lbl-ip" x="845" y="417" text-anchor="middle">2001:100:ff2::3</text><title>Y3 · AS 222 · OSPF
+Loopback0 2001:100:ff2::3/128
+router-id 6.6.6.6
+routeur interne</title></g>
+</svg>
+<table><thead><tr><th>Routeur A</th><th>Interface</th><th>Adresse</th><th>Routeur B</th><th>Interface</th><th>Adresse</th><th>Protocole</th><th>Coût OSPF</th></tr></thead><tbody><tr><td>X1</td><td>GigabitEthernet1/0</td><td>2001:100:1::1/64</td><td>X2</td><td>GigabitEthernet1/0</td><td>2001:100:1::2/64</td><td>RIP</td><td></td></tr><tr><td>X1</td><td>GigabitEthernet2/0</td><td>2001:100:1:1::1/64</td><td>X3</td><td>GigabitEthernet2/0</td><td>2001:100:1:1::2/64</td><td>RIP</td><td></td></tr><tr><td>X2</td><td>GigabitEthernet2/0</td><td>2001:100:1:2::1/64</td><td>X3</td><td>GigabitEthernet1/0</td><td>2001:100:1:2::2/64</td><td>RIP</td><td></td></tr><tr><td>Y1</td><td>GigabitEthernet1/0</td><td>2001:100:2::1/64</td><td>Y2</td><td>GigabitEthernet1/0</td><td>2001:100:2::2/64</td><td>OSPF</td><td>10</td></tr><tr><td>Y1</td><td>GigabitEthernet2/0</td><td>2001:100:2:1::1/64</td><td>Y3</td><td>GigabitEthernet2/0</td><td>2001:100:2:1::2/64</td><td>OSPF</td><td></td></tr><tr><td>Y2</td><td>GigabitEthernet2/0</td><td>2001:100:2:2::1/64</td><td>Y3</td><td>GigabitEthernet1/0</td><td>2001:100:2:2::2/64</td><td>OSPF</td><td></td></tr><tr><td>X3</td><td>GigabitEthernet3/0</td><td>2001:100:1:3::1/64</td><td>Y1</td><td>GigabitEthernet3/0</td><td>2001:100:1:3::2/64</td><td>eBGP</td><td></td></tr></tbody></table>
+<script>
+document.getElementById('adr').addEventListener('change', function (e) {
+  document.getElementById('reseau').classList.toggle('show-ip', e.target.checked);
+});
+</script>
+</body></html>
