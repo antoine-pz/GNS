@@ -73,16 +73,3 @@ Possibilités :
 - You can write a script that connects to your routers with telnet through a management interface, and
 emulates the writing of the configurations in the console in the cli. Note: This is a bonus. You MUST
 also provide generation of config files.
-=======
-Antoine, Tim et Clément
-
-GNS : 
-- inventaire : info avec toute l'infra du réseau
-- intention de configuration de réseau
-
-langage que l'on veut ( Python )
-
-faire valider ses config avant la soutenance ( 27 janvier )
-soutenance de 20min :
-- mise en route du réseaux
-- Q&R structure réseau 
